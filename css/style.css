@@ -456,3 +456,29 @@ footer a:hover { text-decoration: underline; }
   .gallery-grid { column-count: 1; }
   .section { padding: 2rem 1rem; }
 }
+
+/* ===== SUMMER SESSIONS PAGE ===== */
+.summer-pics { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 1.5rem 0; }
+.summer-pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; aspect-ratio: 1; }
+.summer-pics img:first-child { grid-row: span 2; aspect-ratio: auto; height: 0; min-height: 100%; object-position: 50% 45%; }
+@media (max-width: 600px) {
+  .summer-pics { grid-template-columns: 1fr 1fr; }
+  .summer-pics img:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 1; height: auto; min-height: 0; }
+}
+.summer-page p { margin-bottom: 0.9rem; line-height: 1.65; color: var(--text-light); }
+.summer-page h2 { color: var(--green); margin: 0 0 0.75rem; }
+.summer-page h3 { color: var(--text); font-size: 1.05rem; margin-bottom: 0.25rem; }
+.summer-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.75rem; background: var(--sage); border-radius: 8px; padding: 1.6rem; margin: 1.6rem 0 2.25rem; color: var(--text-light); }
+.summer-facts b { display: block; color: var(--green); font-size: 1.35rem; line-height: 1.3; }
+.summer-first { background: var(--green); color: white; border-radius: 8px; padding: 1.6rem; margin-bottom: 2.25rem; }
+.summer-page .summer-first h2, .summer-page .summer-first p { color: white; margin-bottom: 0.5rem; }
+.summer-page .summer-first p { margin: 0; }
+.summer-steps { list-style: none; counter-reset: s; margin-bottom: 2.25rem; }
+.summer-steps li { counter-increment: s; padding: 0 0 1.25rem 3.5rem; position: relative; }
+.summer-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: white; font-weight: 700; display: grid; place-items: center; }
+.summer-page .summer-steps p { margin: 0; }
+.summer-know { margin: 0 0 2.25rem 1.4rem; color: var(--text-light); line-height: 1.65; }
+.summer-know li { margin-bottom: 0.5rem; }
+.summer-know strong { color: var(--text); }
+.summer-cta { background: var(--sage); border-radius: 8px; padding: 1.75rem; text-align: center; }
+.summer-page .summer-cta h2 { color: var(--text); }
