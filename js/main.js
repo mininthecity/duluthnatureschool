@@ -60,7 +60,7 @@ const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.getElementById('lightbox-close');
 const lightboxPrev = document.getElementById('lightbox-prev');
 const lightboxNext = document.getElementById('lightbox-next');
-const galleryImgs = document.querySelectorAll('.gallery-grid img');
+const galleryImgs = document.querySelectorAll('.gallery-feature, .season-grid img');
 
 if (lightbox) {
   let currentIndex = 0;

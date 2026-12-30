@@ -253,26 +253,6 @@ p:last-child { margin-bottom: 0; }
 .price-table tr:hover td { background: var(--sage); }
 .price-table .tbd { color: #999; font-style: italic; }
 
-/* ===== GALLERY PAGE ===== */
-/* Masonry layout via CSS columns: each photo keeps its natural aspect
-   ratio (no cropping/stretching) and portrait/landscape shots interleave
-   automatically, with no per-photo configuration needed. */
-.gallery-grid {
-  column-count: 3;
-  column-gap: 0.75rem;
-}
-.gallery-grid img {
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 0 0.75rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  break-inside: avoid;
-}
-.gallery-grid img:hover { opacity: 0.82; }
-
 /* ===== LIGHTBOX ===== */
 .lightbox {
   display: none;
@@ -447,13 +427,11 @@ footer a:hover { text-decoration: underline; }
   .nav-links.open { display: flex; }
   .nav-menu-btn { display: block; }
   .about-layout { grid-template-columns: 1fr; }
-  .gallery-grid { column-count: 2; }
   .why-grid { grid-template-columns: 1fr; }
   .photo-pair { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .gallery-grid { column-count: 1; }
   .section { padding: 2rem 1rem; }
 }
 
@@ -482,3 +460,26 @@ footer a:hover { text-decoration: underline; }
 .summer-know strong { color: var(--text); }
 .summer-cta { background: var(--sage); border-radius: 8px; padding: 1.75rem; text-align: center; }
 .summer-page .summer-cta h2 { color: var(--text); }
+
+/* ===== GALLERY BY SEASON ===== */
+.season-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.season-nav a { padding: 0.5rem 1.1rem; border-radius: 999px; background: var(--sage); color: var(--green-dark); font-weight: 700; }
+.season-nav a:hover { background: var(--green); color: white; }
+.season { margin-top: 3rem; scroll-margin-top: 6.5rem; }
+.season h2 { color: var(--green); font-size: 1.8rem; margin-bottom: 0.25rem; }
+.season > p { margin-bottom: 1rem; }
+.gallery-feature { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; cursor: pointer; }
+/* Six tracks, three photos a row. Two left over share the last row; one left over makes the last four two rows of two. */
+.season-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
+.season-grid img { grid-column: span 2; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: pointer; transition: opacity 0.2s; }
+.season-grid img:hover, .gallery-feature:hover { opacity: 0.88; }
+@media (min-width: 601px) {
+  .season-grid img:nth-last-child(2):nth-child(3n+1), .season-grid img:nth-last-child(2):nth-child(3n+1) + img { grid-column: span 3; aspect-ratio: 3 / 2; }
+  .season-grid img:nth-last-child(4):nth-child(3n+1), .season-grid img:nth-last-child(4):nth-child(3n+1) ~ img { grid-column: span 3; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 600px) {
+  .season-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+  .season-grid img { grid-column: auto; }
+  .season-grid img:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .gallery-feature { aspect-ratio: 4 / 3; }
+}
