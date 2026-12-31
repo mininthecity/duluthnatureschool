@@ -8,7 +8,7 @@
 set -euo pipefail
 SRC="${1:?repo folder}"; OUT="${2:?output folder}"
 
-PAGES="index.html about.html mornings.html sessions.html summer.html homeschool.html enroll.html fundraising.html gallery.html"
+PAGES="index.html about.html mornings.html sessions.html summer.html homeschool.html fundraising.html gallery.html"
 FILES="css/style.css js/main.js CNAME"
 PHOTO_TYPES="jpg jpeg png"   # photos in images/, by file type
 

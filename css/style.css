@@ -16,13 +16,18 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== ANNOUNCEMENT BANNER ===== */
 .banner {
-  background: #111;
-  color: white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  background: var(--sage);
+  color: var(--green-dark);
   text-align: center;
-  padding: 0.5rem 3rem;
-  font-size: 0.85rem;
+  padding: 0.7rem 3rem;
   position: relative;
 }
+.banner .btn { padding: 0.4rem 1rem; }
 .banner-close {
   position: absolute;
   right: 1rem;
@@ -30,7 +35,7 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: white;
+  color: var(--green-dark);
   font-size: 1.4rem;
   cursor: pointer;
   line-height: 1;
@@ -58,6 +63,7 @@ nav {
   font-size: 0.95rem;
 }
 .nav-links a:hover { text-decoration: underline; }
+.nav-links a, .nav-right .btn { white-space: nowrap; }
 .nav-logo img {
   width: 64px;
   height: 64px;
@@ -96,6 +102,18 @@ nav {
   transition: background 0.15s;
 }
 .btn:hover { background: var(--green-dark); }
+
+/* ===== SEMESTER OPENINGS CARD ===== */
+.openings {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background: var(--sage);
+  border-left: 6px solid var(--green);
+  border-radius: 10px;
+}
+.openings h2 { color: var(--green); font-size: 1.4rem; margin-bottom: 0.4rem; }
+.openings small { color: var(--text-light); }
 
 /* ===== HERO ===== */
 .hero {
@@ -317,88 +335,6 @@ p:last-child { margin-bottom: 0; }
 .why-card { text-align: center; padding: 1.25rem; }
 .why-card h3 { color: var(--green); font-size: 1rem; }
 
-/* ===== ENROLL PAGE ===== */
-.password-gate {
-  max-width: 400px;
-  margin: 4rem auto;
-  text-align: center;
-  padding: 2.5rem 2rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.1);
-  border: 2px solid var(--sage);
-}
-.password-gate .lock-icon { font-size: 3rem; margin-bottom: 1rem; }
-.password-input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 2px solid #ddd;
-  border-radius: 6px;
-  font-size: 1rem;
-  margin: 1rem 0;
-  text-align: center;
-  letter-spacing: 0.1em;
-}
-.password-input:focus { outline: none; border-color: var(--green); }
-.password-error {
-  color: #cc0000;
-  font-size: 0.875rem;
-  margin-top: 0.5rem;
-  display: none;
-}
-.enroll-content { display: none; }
-
-.form-section { max-width: 600px; margin: 0 auto 3rem; }
-.form-group { margin-bottom: 1.25rem; }
-.form-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--text);
-}
-.form-input {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-family: inherit;
-}
-.form-input:focus { outline: none; border-color: var(--green); }
-.checkbox-group { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
-.checkbox-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; cursor: pointer; }
-
-.pay-section { max-width: 700px; margin: 0 auto; }
-.pay-btn {
-  background: var(--green);
-  color: white;
-  border: none;
-  padding: 0.4rem 0.85rem;
-  border-radius: 4px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: background 0.15s;
-}
-.pay-btn:hover { background: var(--green-dark); }
-.pay-table { width: 100%; border-collapse: collapse; }
-.pay-table th {
-  background: var(--green);
-  color: white;
-  padding: 0.65rem 1rem;
-  text-align: left;
-  font-size: 0.85rem;
-}
-.pay-table td {
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid #eee;
-  font-size: 0.88rem;
-}
-.pay-table tr:hover td { background: var(--sage); }
-
 /* ===== FOOTER ===== */
 footer {
   background: var(--green);
@@ -412,6 +348,13 @@ footer a { color: white; }
 footer a:hover { text-decoration: underline; }
 
 /* ===== MOBILE RESPONSIVE ===== */
+@media (min-width: 769px) and (max-width: 900px) {
+  nav { padding: 0.75rem 1rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.875rem; }
+  .nav-right { gap: 0.75rem; }
+  .nav-right .btn { padding: 0.5rem 0.9rem; }
+}
 @media (max-width: 768px) {
   nav { flex-wrap: wrap; position: relative; padding: 0.75rem 1rem; }
   .nav-links {

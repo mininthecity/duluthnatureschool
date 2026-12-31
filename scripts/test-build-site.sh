@@ -10,7 +10,7 @@ bad() { echo "  FAIL $1"; fail=1; }
 # 1. A real build of this repo publishes the site and nothing private.
 OUT="$T/out1"
 if bash "$ROOT/scripts/build-site.sh" "$ROOT" "$OUT" >/dev/null 2>&1; then ok "build succeeds"; else bad "build succeeds"; fi
-for f in index.html summer.html enroll.html gallery.html css/style.css js/main.js CNAME images/summer-toad.jpg; do
+for f in index.html summer.html sessions.html gallery.html css/style.css js/main.js CNAME images/summer-toad.jpg; do
   [ -f "$OUT/$f" ] && ok "publishes $f" || bad "publishes $f"
 done
 for f in .gitignore .claude .git .github scripts docs CLAUDE.md README.md .playwright-mcp; do
